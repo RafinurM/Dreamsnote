@@ -1,0 +1,29 @@
+@use '@styles/_variables.scss' as *;
+@use '@styles/mixins/_container.scss' as *;
+
+.header {
+    @include grid(grid);
+    grid-template-rows: 100%;
+    grid-template-columns: repeat(3, 33%);
+    // align-items: center;
+    // justify-content: space-around;
+    background-color: $primary;
+    color: $secondary;
+    
+
+}
+
+.title {
+    font-size: 42px;
+}
+
+.navigation {
+    @include flex(row);
+    gap: 10px;
+
+}
+
+.navigation_element_link {
+    text-decoration: none;
+    color: $secondary;
+}   
