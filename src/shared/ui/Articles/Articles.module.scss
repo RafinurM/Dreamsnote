@@ -1,0 +1,32 @@
+@use '@styles/_variables.scss' as *;
+@use '@styles/mixins/_container.scss' as *;
+@use '@styles/_media.scss' as *;
+
+.articles {
+    @include flex(column);
+    gap: 10px;
+    width: 400px;
+    position: absolute;
+    bottom: 100px;
+    right: 0;
+    color: $secondary;
+
+    @include media(medium) {
+        bottom: 50px;
+    }
+
+    @include media(small) {
+        bottom: 0;
+    }
+}
+
+.article > h3 {
+    padding: $standart;
+    background-color: $primary;
+    font-size: $font-size-small;
+
+    @include media(small) {
+        align-self: center;
+    }
+
+}

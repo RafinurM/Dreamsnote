@@ -1,0 +1,15 @@
+$breakpoint-small: 480px;
+$breakpoint-medium: 768px;
+$breakpoint-large: 1024px;
+
+@mixin media($query) {
+    @if $query == small {
+        @media (max-width: $breakpoint-small) { @content; }
+    }
+    @else if $query == medium {
+        @media (min-width: $breakpoint-small) and (max-width: $breakpoint-medium) { @content; }
+    }
+    @else if $query == large {
+        @media (min-width: $breakpoint-medium) { @content; }
+    }
+}

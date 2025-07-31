@@ -1,29 +1,73 @@
 @use '@styles/_variables.scss' as *;
 @use '@styles/mixins/_container.scss' as *;
+@use '@styles/_media.scss' as *;
 
 .header {
     @include grid(grid);
     grid-template-rows: 100%;
     grid-template-columns: repeat(3, 33%);
-    // align-items: center;
-    // justify-content: space-around;
-    background-color: $primary;
+    justify-items: start;
     color: $secondary;
-    
+    position: fixed;
+    width: 100%;
+    transform: translateY(100%);
+    text-transform: uppercase;
+
+    @include media(medium) {}
+
+    @include media(small) {
+        @include flex(column);
+        transform: translateY(0);
+        justify-items: center;
+    }
+}
+
+.logo {
+    width: 40px;
 
 }
 
 .title {
-    font-size: 42px;
+    font-family: 'MilligramVariable';
+    letter-spacing: 5px;
+    font-weight: 900;
+    font-size: $font-size-large;
+    background-color: $primary;
+
+    // test 3D
+    
+    @include media(medium) {
+        font-size: $font-size-medium;
+    }
+    @include media(small) {
+        font-size: $font-size-small;
+        text-align: center
+    }
+
+
 }
 
 .navigation {
     @include flex(row);
     gap: 10px;
+    background-color: $primary;
+    align-items: flex-end;
+    padding: $standart;
+    font-size: 22px;
 
+    @include media(medium) {
+
+    }
+
+    @include media(small) {
+        font-size: 1em;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+    }
 }
 
 .navigation_element_link {
     text-decoration: none;
     color: $secondary;
-}   
+}

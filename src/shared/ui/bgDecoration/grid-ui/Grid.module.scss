@@ -1,11 +1,21 @@
+@use '@styles/_variables.scss' as *;
+@use '@styles/mixins/_container.scss' as *;
+@use '@styles/_media.scss' as *;
+
 .grid {
+  @include grid(grid);
   position: fixed;
   inset: 0;
-  display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   padding: 0 12px;
   transform: rotate(45deg);
+  z-index: -10;
+
+  @include media(medium) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
 }
 
 .column {
@@ -13,6 +23,15 @@
 }
 
 .text {
-    font-size: 40px;
-    color: #530045;
+  padding: $standart;
+}
+
+.accent_text {
+    color: $accent;
+    transform: rotate(-45deg) translateY(191%);
+    background-color: $primary;
+}
+
+.accent {
+    background-color: $primary;
 }
