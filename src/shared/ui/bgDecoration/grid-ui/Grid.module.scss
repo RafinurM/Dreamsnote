@@ -9,7 +9,6 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   padding: 0 12px;
-  transform: rotate(45deg);
   z-index: -10;
 
   @include media(medium) {
@@ -19,7 +18,14 @@
 }
 
 .column {
-  background-color: #ff00004d;
+  background-color: $accent; // TODO: make designer
+}
+.column_accent {
+
+  @include media(small) {
+    background-color: $secondary;
+  }
+  
 }
 
 .text {

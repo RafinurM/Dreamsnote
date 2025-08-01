@@ -8,15 +8,19 @@
     grid-template-columns: repeat(3, 33%);
     justify-items: start;
     color: $secondary;
-    position: fixed;
-    width: 100%;
-    transform: translateY(100%);
+    // position: fixed;
+    width: calc(100% - 100px);
+    transform: translateY(50%);
     text-transform: uppercase;
 
+    @include media(large) {
+
+    }
     @include media(medium) {}
 
     @include media(small) {
         @include flex(column);
+        width: 100%;
         transform: translateY(0);
         justify-items: center;
     }
@@ -33,9 +37,13 @@
     font-weight: 900;
     font-size: $font-size-large;
     background-color: $primary;
-
+    padding: $standart;
     // test 3D
-    
+    // animation: rotateAroud 2s infinite linear;
+    // transform: skewY(100px);
+    @include media(large) {
+        font-size: 50px;
+    }
     @include media(medium) {
         font-size: $font-size-medium;
     }
@@ -47,16 +55,31 @@
 
 }
 
+// test 3D
+// @keyframes rotateAroud {
+//     from {
+//         transform: perspective(500px) rotateY(0deg);
+//     }
+
+//     to {
+//         transform: perspective(500px) rotateY(360deg);
+//     }
+    
+// }
+
 .navigation {
-    @include flex(row);
+    @include flex(column);
     gap: 10px;
     background-color: $primary;
     align-items: flex-end;
     padding: $standart;
-    font-size: 22px;
+    font-size: $font-size-medium;
 
+    @include media(large) {
+        font-size: $font-size-small;
+    }
     @include media(medium) {
-
+         font-size: $font-size-small-s;
     }
 
     @include media(small) {
