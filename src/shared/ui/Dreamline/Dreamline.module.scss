@@ -1,0 +1,14 @@
+@use '@styles/_variables.scss' as *;
+@use '@styles/mixins/_container.scss' as *;
+@use '@styles/_media.scss' as *;
+
+.dreamline {
+    position: absolute;
+    top: 100px;
+    color: $secondary;
+    letter-spacing: 2px;
+    transition: all 0.9s;
+}
+
+
+

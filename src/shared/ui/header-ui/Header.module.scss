@@ -13,9 +13,8 @@
     transform: translateY(50%);
     text-transform: uppercase;
 
-    @include media(large) {
+    @include media(large) {}
 
-    }
     @include media(medium) {}
 
     @include media(small) {
@@ -38,15 +37,18 @@
     font-size: $font-size-large;
     background-color: $primary;
     padding: $standart;
+
     // test 3D
     // animation: rotateAroud 2s infinite linear;
     // transform: skewY(100px);
     @include media(large) {
         font-size: 50px;
     }
+
     @include media(medium) {
         font-size: $font-size-medium;
     }
+
     @include media(small) {
         font-size: $font-size-small;
         text-align: center
@@ -64,22 +66,25 @@
 //     to {
 //         transform: perspective(500px) rotateY(360deg);
 //     }
-    
+
 // }
 
 .navigation {
     @include flex(column);
+    justify-content: center;
     gap: 10px;
     background-color: $primary;
     align-items: flex-end;
     padding: $standart;
     font-size: $font-size-medium;
+    font-weight: 900;
 
     @include media(large) {
         font-size: $font-size-small;
     }
+
     @include media(medium) {
-         font-size: $font-size-small-s;
+        font-size: $font-size-small-s;
     }
 
     @include media(small) {
@@ -90,7 +95,16 @@
     }
 }
 
-.navigation_element_link {
-    text-decoration: none;
+
+.navigation_login {
     color: $secondary;
+    background-color: transparent;
+    border: none;
+    font-family: 'MilligramVariable', sans-serif;
+    text-transform: uppercase;
+    font-weight: 900;
+
+    &:hover {
+        color: $accent;
+    }
 }

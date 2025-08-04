@@ -1,0 +1,8 @@
+@use '@styles/_variables.scss' as *;
+@use '@styles/mixins/_container.scss' as *;
+@use '@styles/_media.scss' as *;
+
+.profile {
+    @include flex(column);
+    
+}

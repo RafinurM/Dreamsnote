@@ -1,13 +1,15 @@
 import { useState, type FC } from "react";
 import style from "./DreamSender.module.scss";
 import clsx from "clsx";
+import { Dreamline } from "../Dreamline";
 // import Logo from "@assets/icon.svg?react";
 
 export const DreamSender: FC = () => {
   const [show, setShow] = useState(true);
-  const handleClose = (): void => {
+  const [isVisible, setIsVisible] = useState(true);
+  const handleToggle = (): void => {
     setShow((prev) => !prev);
-    console.log(show);
+    setIsVisible((prev) => !prev);
   };
 
   const handleSubmit = (): void => {};
@@ -15,7 +17,7 @@ export const DreamSender: FC = () => {
   return (
     <>
       <div className={clsx(style.dream, show && style.dream_closed)}>
-        <h3 className={style.dream_header} onClick={handleClose}>
+        <h3 className={style.dream_header} onClick={handleToggle}>
           Отправить сон{" "}
           <div className={clsx(style.dream_header_container)}>
             <svg
@@ -52,14 +54,13 @@ export const DreamSender: FC = () => {
                 d="m18 12-6 6-6-6M18 6l-6 6-6-6"
               />
             </svg>
-            {/* <Logo width={'40px'} height={'40px'} fill={'#445480'}/> */}
           </div>
         </h3>
         <form
           action={handleSubmit}
           className={clsx(style.form, show && style.form_closed)}
         >
-          <label htmlFor="dreamStory">Ваш сон</label>
+          {/* <label htmlFor="dreamStory">Ваш сон</label> */}
           <div
             className={clsx(
               style.textarea_wrapper,
@@ -88,7 +89,7 @@ export const DreamSender: FC = () => {
             отправить
           </button>
         </form>
-        {/* <img className={clsx(style.banner, !show && style.banner_active)}></img> */}
+          <Dreamline isVisible={isVisible}/>
       </div>
     </>
   );

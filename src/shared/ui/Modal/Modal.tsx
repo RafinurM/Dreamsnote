@@ -34,7 +34,7 @@ export const Modal: FC<IModalProps> = ({ isOpen, onClose, children }) => {
     <>
       <OverlayUI onClick={onClose} />
       <div className={style.modal}>
-        <button className={style.close_button}>X</button>
+        <button className={style.close_button} onClick={onClose}>X</button>
         {children}</div>
     </>
   );
