@@ -15,44 +15,25 @@
     }
 
     @include media(small) {
+        width: 100%;
         bottom: 0;
     }
-}
-
-.article {
-
-
-    h3 {
-        letter-spacing: 6px;
-        cursor: pointer;
-        transition: all 0.3s;
-        color: $accent;
-
-        @include media(medium) {
-            font-size: $font-size-medium;
-        }
-
-        &:hover {
-            color: $secondary;
-        }
-
-        @include media(small) {
-            font-size: 16px
-        }
-
-    }
-
-
 }
 
 .article {
     font-family: 'MilligramVariable';
     padding: $standart;
     background-color: $primary;
+    color: $secondary;
+    text-decoration: none;
 
+        &:hover {
+            color: $accent;
+        }
     @include media(small) {
         width: 100%;
-        font-size: 10px;
+        font-size: 16px;
+        letter-spacing: 2px;
     }
 
 }

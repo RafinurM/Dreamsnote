@@ -5,9 +5,29 @@
 .dreamline {
     position: absolute;
     top: 100px;
+    margin-inline-end: 10px;
+    padding: $standart;
     color: $secondary;
     letter-spacing: 2px;
     transition: all 0.9s;
+    cursor: pointer;
+    border: 2px solid transparent;
+
+    &:hover {
+        color: $accent;
+        border: 2px solid $accent;
+    }
+}
+
+.dreamline_header {
+    @include flex(row);
+    justify-content: space-between;
+    align-items: center;
+}
+
+.drealine_story_date {
+    color: $accent;
+    margin-inline-end: 10px;
 }
 
 

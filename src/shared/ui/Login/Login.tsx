@@ -1,5 +1,6 @@
 import type { FC } from "react";
 import style from "./Login.module.scss";
+import { Link } from "react-router-dom";
 
 export const Login: FC = () => {
   return (
@@ -36,6 +37,8 @@ export const Login: FC = () => {
       <button type="submit" className={style.login_button}>
         Войти
       </button>
+      <span className={style.tip}>Нет аккаунта? <Link to="/register" className={style.link}>Зарегистрироватся</Link></span>
+      <span className={style.tip}>Забыли пароль? <Link to ={'/forgot'} className={style.link}>Восстановить пароль</Link></span>
     </form>
   );
 };

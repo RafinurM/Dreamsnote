@@ -32,9 +32,19 @@
   padding: $standart;
 }
 
+.quote {
+  font-size: $font-size-small;
+  font-weight: 900;
+  padding: 40px 50px;
+
+  @include media(small) {
+    font-size: $font-size-small-s;
+    padding: $standart;
+  }
+}
 .accent_text {
     color: $accent;
-    transform: rotate(-45deg) translateY(191%);
+    transform: translateY(100%);
     background-color: $primary;
 }
 

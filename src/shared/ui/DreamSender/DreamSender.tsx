@@ -18,7 +18,7 @@ export const DreamSender: FC = () => {
     <>
       <div className={clsx(style.dream, show && style.dream_closed)}>
         <h3 className={style.dream_header} onClick={handleToggle}>
-          Отправить сон{" "}
+          {isVisible ? `Отправить сон` : `Читать сны`} 
           <div className={clsx(style.dream_header_container)}>
             <svg
               className={clsx(style.stroke)}
@@ -72,6 +72,7 @@ export const DreamSender: FC = () => {
               maxLength={1500}
               minLength={25}
               name="dreamText"
+              required
               placeholder="Поделитесь своим сном со всем миром! Если вы что то конечно видите"
               className={clsx(style.dream_input, show && style._unactive)}
               spellCheck

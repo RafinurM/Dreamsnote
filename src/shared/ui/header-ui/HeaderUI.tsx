@@ -1,29 +1,20 @@
-// import clsx from "clsx";
+import { Link } from "react-router-dom";
 import style from "./Header.module.scss";
-import logo from "@assets/icon.svg";
+import clsx from "clsx";
 
 export const HeaderUI = () => {
-  const hangleLoginModal = (): void => {
-    // TODO: set modal open && content = <Login />
-  }
+
   return (
     <>
       <header className={style.header}>
-        <h1 className={style.title}>Dreamers</h1>
-        {/* test 3D */}
-        {/* <h1 className={style.title}>
-          <span className={clsx(style.title_letter, style.title_D)}>D</span>
-          <span className={style.title_letter}>r</span>
-          <span className={style.title_letter}>e</span>
-          <span className={style.title_letter}>a</span>
-          <span className={style.title_letter}>m</span>
-          <span className={style.title_letter}>e</span>
-          <span className={style.title_letter}>r</span>
-          <span className={style.title_letter}>s</span>
-        </h1> */}
-        <a href="/"><img src={logo} className={style.logo}/> </a>
+        <h1 className={clsx(style.title, style.title_animated)}>Dreamers</h1>
         <nav className={style.navigation}>
-            <button className={style.navigation_login} onClick={hangleLoginModal}>Login</button>
+          <Link
+            to={"/login"}
+            className={style.navigation_login}
+          >
+            Login
+          </Link>
         </nav>
       </header>
     </>
