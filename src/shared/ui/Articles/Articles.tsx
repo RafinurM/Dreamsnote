@@ -1,8 +1,8 @@
 import { type FC } from "react";
 import style from "./Articles.module.scss";
 import clsx from "clsx";
-import { Link } from "react-router-dom";
-import { articles } from "../../api/mock";
+import { useNavigate } from "react-router-dom";
+import { articles, type IArticle } from "../../api/mock";
 import { v4 as uuidv4 } from "uuid";
 
 // interface IArticlesProps {
@@ -10,18 +10,22 @@ import { v4 as uuidv4 } from "uuid";
 // }
 
 export const Articles: FC = () => {
+  const navigate = useNavigate();
+  const handleClick = (id: string): void => {
+    navigate(`/article/${id}`, { state: { background: "/" } });
+  };
   return (
     <>
       <div className={style.articles}>
-        {articles.map((article) => {
+        {articles.map((article: IArticle) => {
           return (
-            <Link
+            <button
               key={uuidv4()}
-              to={`/article/${article.id}`}
+              onClick={() => handleClick(article.id)}
               className={clsx(style.acticle_title, style.article)}
             >
-              <h3>{article.name}</h3>
-            </Link>
+              <h3 className={style.article_name}>{article.name}</h3>
+            </button>
           );
         })}
       </div>

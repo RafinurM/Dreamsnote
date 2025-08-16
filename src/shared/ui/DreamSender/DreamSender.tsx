@@ -2,7 +2,7 @@ import { useState, type FC } from "react";
 import style from "./DreamSender.module.scss";
 import clsx from "clsx";
 import { Dreamline } from "../Dreamline";
-// import Logo from "@assets/icon.svg?react";
+import { Cover } from "../Cover/Cover";
 
 export const DreamSender: FC = () => {
   const [show, setShow] = useState(true);
@@ -12,13 +12,11 @@ export const DreamSender: FC = () => {
     setIsVisible((prev) => !prev);
   };
 
-  const handleSubmit = (): void => {};
-
   return (
     <>
-      <div className={clsx(style.dream, show && style.dream_closed)}>
+      <div className={clsx(style.dream_sender, show && style.dream_closed)}>
         <h3 className={style.dream_header} onClick={handleToggle}>
-          {isVisible ? `Отправить сон` : `Читать сны`} 
+          {isVisible ? `Отправить сон` : `Читать сны`}
           <div className={clsx(style.dream_header_container)}>
             <svg
               className={clsx(style.stroke)}
@@ -56,10 +54,7 @@ export const DreamSender: FC = () => {
             </svg>
           </div>
         </h3>
-        <form
-          action={handleSubmit}
-          className={clsx(style.form, show && style.form_closed)}
-        >
+        <form className={clsx(style.form, show && style.form_closed)}>
           {/* <label htmlFor="dreamStory">Ваш сон</label> */}
           <div
             className={clsx(
@@ -73,7 +68,7 @@ export const DreamSender: FC = () => {
               minLength={25}
               name="dreamText"
               required
-              placeholder="Поделитесь своим сном со всем миром! Если вы что то конечно видите"
+              placeholder="Поделитесь своим сном со всем миром! Если вы что то конечно видите."
               className={clsx(style.dream_input, show && style._unactive)}
               spellCheck
             />
@@ -90,7 +85,8 @@ export const DreamSender: FC = () => {
             отправить
           </button>
         </form>
-          <Dreamline isVisible={isVisible}/>
+        {<Cover />}
+        <Dreamline isVisible={isVisible} />
       </div>
     </>
   );

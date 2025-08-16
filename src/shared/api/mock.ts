@@ -1,36 +1,56 @@
-export interface IDream {
-    name: string;
-    text: string;
-    date: Date;
-}
+import type { IBackgroundArticle } from "../../types/additional";
+import type { IArticle } from "../../types/article";
+import type { IDream } from "../../types/dreams";
+import type { IUser } from "../../types/user";
 
 
 export const dreams: IDream[] = [
     {
-        name: 'Мой сон',
-        text: 'Это был удивительный сон. Мне снилось что я видел керасивейший сад и цветущие деревья. Вдалеке было что то расплывчатое, но я знал - это горы. Меня наполняла радость и я оказался возле качелей. Вдруг пейзаж поменялся и я оказался во дворе дома, рядом были уже другие качели и тут произошло пробуждение. ',
-        date: new Date()
-    },
-
-    {
         name: 'Второй сон',
         text: ' Et ex quod nam doloribus fugit illo similique eius officia eum labore, ducimus quasi sint vel aut aspernatur facilis! Lorem ipsum, dolor sit amet consectetur adipisicing elit. Autem magnam aliquid omnis laboriosam reprehenderit sapiente quia deleniti at beatae explicabo quis dolorem nulla ad excepturi quam, odit sed itaque impedit! Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus vitae mollitia unde facere corporis ipsum repudiandae deleniti ab, consequatur commodi sequi, voluptates magnam nostrum quos veniam magni et hic iste.',
-        date: new Date(),
+        created_at: new Date(),
+        id: '201',
+        author: 'tester et',
+        likes: [],
     },
     {
         name: 'Третий сон',
         text: `За каждым из уровней закреплена своя зона и ответственности и, как видите, все они сильно ориентированы на бизнес. Кроме того, у них ступенчатая иерархия, как показано на следующей картинке. Она строится так, чтобы получился понятный однонаправленный поток данных, что значительно повышает удобство работы с приложением.`,
-        date: new Date()
-    }
+        created_at: new Date(),
+        id: '202',
+        author: 'tetststs',
+        likes: [],
+    },
+    {
+        name: 'test dream',
+        text: `Et ex quod nam doloribus fugit illo similique eius officia eum labore, ducimus quasi sint vel aut aspernatur facilis! Lorem ipsum, dolor sit amet consectetur adipisicing elit. Autem magnam aliquid omnis laboriosam reprehenderit sapiente quia deleniti at beatae explicabo quis dolorem nulla ad excepturi quam, odit sed itaque impedit! Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus vitae mollitia unde facere corporis ipsum repudiandae deleniti ab, consequatur commodi sequi, voluptates magnam nostrum quos veniam magni et hic iste.Et ex quod nam doloribus fugit illo similique eius officia eum labore, ducimus quasi sint vel aut aspernatur facilis! Lorem ipsum, dolor sit amet consectetur adipisicing elit. Autem magnam aliquid omnis laboriosam reprehenderit sapiente quia deleniti at beatae explicabo quis dolorem nulla ad excepturi quam, odit sed itaque impedit! Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus vitae mollitia unde facere corporis ipsum repudiandae deleniti ab, consequatur commodi sequi, voluptates magnam nostrum quos veniam magni et hic iste.Et ex quod nam doloribus fugit illo similique eius officia eum labore, ducimus quasi sint vel aut aspernatur facilis! Lorem ipsum, dolor sit amet consectetur adipisicing elit. Autem magnam aliquid omnis laboriosam reprehenderit sapiente quia deleniti at beatae explicabo quis dolorem nulla ad excepturi quam, odit sed itaque impedit! Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus vitae mollitia unde facere corporis ipsum repudiandae deleniti ab, consequatur commodi sequi, voluptates magnam nostrum quos veniam magni et hic iste.Et ex quod nam doloribus fugit illo similique eius officia eum labore, ducimus quasi sint vel aut aspernatur facilis! Lorem ipsum, dolor sit amet consectetur adipisicing elit. Autem magnam aliquid omnis laboriosam reprehenderit sapiente quia deleniti at beatae explicabo quis dolorem nulla ad excepturi quam, odit sed itaque impedit! Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus vitae mollitia unde facere corporis ipsum repudiandae deleniti ab, consequatur commodi sequi, voluptates magnam nostrum quos veniam magni et hic iste.Et ex quod nam doloribus fugit illo similique eius officia eum labore, ducimus quasi sint vel aut aspernatur facilis! Lorem ipsum, dolor sit amet consectetur adipisicing elit. Autem magnam aliquid omnis laboriosam reprehenderit sapiente quia deleniti at beatae explicabo quis dolorem nulla ad excepturi quam, odit sed itaque impedit! Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus vitae mollitia unde facere corporis ipsum repudiandae deleniti ab, consequatur commodi sequi, voluptates magnam nostrum quos veniam magni et hic iste.Et ex quod nam doloribus fugit illo similique eius officia eum labore, ducimus quasi sint vel aut aspernatur facilis! Lorem ipsum, dolor sit amet consectetur adipisicing elit. Autem magnam aliquid omnis laboriosam reprehenderit sapiente quia deleniti at beatae explicabo quis dolorem nulla ad excepturi quam, odit sed itaque impedit! Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus vitae mollitia unde facere corporis ipsum repudiandae deleniti ab, consequatur commodi sequi, voluptates magnam nostrum quos veniam magni et hic iste.Et ex quod nam doloribus fugit illo similique eius officia eum labore, ducimus quasi sint vel aut aspernatur facilis! Lorem ipsum, dolor sit amet consectetur adipisicing elit. Autem magnam aliquid omnis laboriosam reprehenderit sapiente quia deleniti at beatae explicabo quis dolorem nulla ad excepturi quam, odit sed itaque impedit! Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus vitae mollitia unde facere corporis ipsum repudiandae deleniti ab, consequatur commodi sequi, voluptates magnam nostrum quos veniam magni et hic iste.`,
+        created_at: new Date(),
+        id: '204',
+        likes: [],
+    },
+    {
+        name: 'Мой сон',
+        text: 'Это был удивительный сон. Мне снилось что я видел керасивейший сад и цветущие деревья. Вдалеке было что то расплывчатое, но я знал - это горы. Меня наполняла радость и я оказался возле качелей. Вдруг пейзаж поменялся и я оказался во дворе дома, рядом были уже другие качели и тут произошло пробуждение. ',
+        created_at: new Date(),
+        id: '203',
+        likes: [],
+    },
+    {
+        name: 'Мой сон2',
+        text: 'Это был удивительный сон. Мне снилось что я видел керасивейший сад и цветущие деревья. Вдалеке было что то расплывчатое, но я знал - это горы. Меня наполняла радость и я оказался возле качелей. Вдруг пейзаж поменялся и я оказался во дворе дома, рядом были уже другие качели и тут произошло пробуждение. ',
+        created_at: new Date(),
+        id: '205',
+        likes: [],
+    },
+    {
+        name: 'Мой сон3',
+        text: 'Это был удивительный сон. Мне снилось что я видел керасивейший сад и цветущие деревья. Вдалеке было что то расплывчатое, но я знал - это горы. Меня наполняла радость и я оказался возле качелей. Вдруг пейзаж поменялся и я оказался во дворе дома, рядом были уже другие качели и тут произошло пробуждение. ',
+        created_at: new Date(),
+        id: '206',
+        likes: [],
+    },
 
 ]
-
-export interface IArticle {
-    name: string;
-    content: string;
-    imageUrl?: string;
-    id: string;
-}
 
 export const articles: IArticle[] = [
     {
@@ -63,12 +83,6 @@ export const articles: IArticle[] = [
 
 ]
 
-export interface IBackgroundArticle {
-    name: string;
-    content: string;
-    author?: string;
-}
-
 
 export const backgroundArticles: IBackgroundArticle[] = [
     {
@@ -85,3 +99,10 @@ export const backgroundArticles: IBackgroundArticle[] = [
         content: `Гиппократ: «Сон и бессонница, то и другое сверх меры проявляющиеся, — худой знак».`
     }
 ]
+
+export const user: IUser = {
+    id: '123',
+    name: 'user',
+    email: 'tetst@test.ru',
+    myDreams: ['205']
+}

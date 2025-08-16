@@ -2,7 +2,51 @@
 @use '@styles/mixins/_container.scss' as *;
 @use '@styles/_media.scss' as *;
 
+
 .profile {
     @include flex(column);
-    
+    gap: 20px;
+    align-items: center;
+    padding: $standart;
+    background-image: linear-gradient($accent 50%, $primary 50%);
+
+    @include media(medium) {
+        font-size: 0.7em;
+    }
+}
+
+.dreams_list {
+    margin-top: 5%;
+}
+
+.dreams_item {
+    @include flex(row);
+    gap: 20px;
+    align-items: center;
+}
+
+
+.dreams_item_share {
+    text-transform: uppercase;
+    font-weight: 900;
+    font-family: $mainFont;
+    border: 3px solid transparent;
+    background-color: $secondary;
+    color: $primary;
+
+    &:hover {
+        border: 3px solid $accent;
+    }
+}
+
+.dreams_item_link {
+    text-decoration: none;
+    background-color: transparent;
+    border: none;
+    color: $secondary;
+    letter-spacing: 2px;
+
+    &:hover {
+        color: $warning
+    }
 }

@@ -2,37 +2,46 @@
 @use '@styles/mixins/_container.scss' as *;
 @use '@styles/_media.scss' as *;
 
-.dream {
+.dream_sender {
     position: absolute;
-    top: calc(100% - 80%);
-    right: 50px;
+    // width: 100%;
+    height: auto;
+    top: 15%;
     z-index: 10;
     background-color: $primary;
-    display: flex;
-    flex-direction: column;
+    @include flex(column);
     padding: 10px;
     transition: all 0.6s;
 
-    @include media(small) {
-        width: 100%;
-        right: 0;
-        top: 220px
-    }
-
-    @include media(medium) {
-        width: 100%;
-        right: 0;
-        top: 220px;
-    }
-
-    @include media(large) {
-        width: 400px;
-
+    @include media(bigger) {
+        width: 600px;
+        right: 50px;
     }
 
     @include media(extra) {
-        width: 600px;
+        width: 400px;
+        right: 50px;
     }
+
+    @include media(large) {
+        right: 50px;
+        width: 600px;
+        // background-color: red;
+        // min-height: 40vh;
+
+    }
+
+
+    @include media(medium) {
+        width: 100%;
+    }
+
+    @include media(small) {
+        width: 100%;
+    }
+
+
+
 }
 
 .banner {
@@ -61,10 +70,10 @@
 .dream_header {
     font-size: 1.9em;
     font-weight: 600;
-    color: $primary; 
+    color: $primary;
     background-color: $accent;
     text-transform: uppercase;
-    @include flex(flex);
+    @include flex(row);
     justify-content: space-between;
     align-items: center;
     padding: $standart;
@@ -130,11 +139,13 @@
 .dream_input {
     @include flex(column);
     width: 100%;
+    // min-height: 60vh;
     padding: $standart;
     color: $primary;
     border: none;
     transition: all 0.7s;
-    resize: vertical;
+    text-overflow: hidden;
+    // resize: vertical;
 
     &:focus {
         outline: none;
@@ -142,6 +153,10 @@
 
     &:focus-visible {
         // outline: none; TODO: make designer
+        outline-width: 2px;
+        outline-color: green;
+        outline-offset: -3px;
+        outline-style: solid;
     }
 
     &::-webkit-scrollbar {
@@ -162,20 +177,29 @@
         }
     }
 
+    @include media(bigger) {
+        font-size: 1.6em;
+        min-height: 40vh;
+    }
+
     @include media(extra) {
-        font-size: 1.7em;
+        font-size: 1.3em;
+        min-height: 40vh;
     }
 
     @include media(large) {
-        font-size: 1.4em;
+        font-size: 1.2em;
+        min-height: 30vh;
     }
 
     @include media(medium) {
         font-size: 1em;
+        min-height: 30vh;
     }
 
     @include media(small) {
         font-size: 0.9em;
+        min-height: 40vh;
     }
 
 }
@@ -227,7 +251,8 @@
 }
 
 .form {
-    
+    width: 100%;
+    // min-height: 40vh;
     // @include media(extra) {min-height: 400px;}
     // @include media(large) {min-height: 300px;}
 

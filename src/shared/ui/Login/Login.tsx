@@ -1,8 +1,15 @@
 import type { FC } from "react";
 import style from "./Login.module.scss";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export const Login: FC = () => {
+  const navigate = useNavigate();
+  const handleRegister = (): void => {
+    navigate("/register", { state: { background: "/" } });
+  };
+  const handleForgot = (): void => {
+    navigate("/forgot", { state: { background: "/" } });
+  };
   return (
     <form className={style.login}>
       <label htmlFor="loginName" className={style.login_label}>
@@ -32,13 +39,21 @@ export const Login: FC = () => {
         maxLength={28}
         placeholder="Введите пароль"
       />
-
-      {/* TODO: make designer && mind about Button component ??? */}
-      <button type="submit" className={style.login_button}>
+      <button type="submit" className={style.login_button} >
         Войти
       </button>
-      <span className={style.tip}>Нет аккаунта? <Link to="/register" className={style.link}>Зарегистрироватся</Link></span>
-      <span className={style.tip}>Забыли пароль? <Link to ={'/forgot'} className={style.link}>Восстановить пароль</Link></span>
+      <span className={style.tip}>
+        Нет аккаунта?{" "}
+        <button className={style.link} onClick={handleRegister}>
+          Зарегистрироватся
+        </button>
+      </span>
+      <span className={style.tip}>
+        Забыли пароль?{" "}
+        <button className={style.link} onClick={handleForgot}>
+          Восстановить пароль
+        </button>
+      </span>
     </form>
   );
 };

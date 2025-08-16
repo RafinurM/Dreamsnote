@@ -1,7 +1,11 @@
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import style from "./Register.module.scss";
 
 export const Register = () => {
+  const navigate = useNavigate();
+  const handleLogin = () : void => {
+    navigate('/login', { state: { background: '/'}})
+  }
   return (
     <>
       <form className={style.register}>
@@ -38,7 +42,7 @@ export const Register = () => {
           Зарегистрироватся
         </button>
         <span className={style.tip}>
-          Есть аккаунт? <Link to="/login" className={style.link}>Войти</Link>
+          Есть аккаунт? <span onClick={handleLogin} className={style.link}>Войти</span>
         </span>
       </form>
     </>

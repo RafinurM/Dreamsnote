@@ -1,14 +1,4 @@
 @font-face {
-	font-weight: 600;
-	font-family: "neo-sans-pro-cyr-bold";
-	font-display: swap;
-	src: url("@/assets/fonts/Inter/neo-sans-pro-cyr-bold.otf");
-	src:
-		local("neo-sans-pro-cyr-bold"),
-		url("@/assets/fonts/Inter/neo-sans-pro-cyr-bold.otf") format("embedded-opentype"),
-}
-
-@font-face {
     font-family: 'MilligramVariable';
     src: url('@assets/fonts/MilligramVariable.ttf');
 }

@@ -10,16 +10,15 @@
     justify-content: center;
     align-items: center;
     color: $secondary;
-    // position: fixed;
     width: calc(100% - 100px);
     transform: translateY(50%);
     text-transform: uppercase;
 
-    
+
 
     @include media(extra) {
         // background-color: red;
-            }
+    }
 
     @include media(large) {
         justify-items: center;
@@ -37,70 +36,98 @@
 }
 
 .title {
+    @include flex(row);
+
     font-family: $mainFont;
     letter-spacing: 5px;
     font-weight: 900;
     font-size: $font-size-large;
-    background-color: $primary;
+    // background-color: $primary;
     padding: $standart;
+    // perspective: 500px;
+    color: $primary;
+
+    &_animated {
+        perspective: 500px;
+        // transform: rotateX('20deg');
+
+        // color: blue;
+        text-shadow: 5px 5px 5px $accent;
+        backface-visibility: hidden;
+    }
 
     &::after {
         content: '';
         width: 40px;
         height: 40px;
-        background-color: $accent;
+        position: absolute;
+        inset-inline-start: 2px;
+        inset-block-start: 0;
+        border-top: 3px solid $primary;
+        border-inline-start: 3px solid $primary;
         position: absolute;
     }
-    // test 3D
-    // animation: rotateAroud 2s infinite linear;
-    // transform: skewY(100px);
 
-
-    // test animation 
+    &::before {
+        content: '';
+        width: 40px;
+        height: 40px;
+        // background-color: $accent;
+        position: absolute;
+        border-inline-end: 3px solid $primary;
+        border-block-end: 3px solid $primary;
+        bottom: 0;
+        inset-inline-end: 0;
+    }
 
     @include media(large) {
         font-size: 50px;
+
+        // &::before {
+        //     content: '';
+        //     width: 40px;
+        //     height: 40px;
+        //     bottom: 0;
+        // }
     }
 
     @include media(medium) {
         font-size: $font-size-medium;
-         &::after {
-            width: 30px;
-            height: 30px
+
+        &::after {
+            width: 20px;
+            height: 20px;
         }
+
+        &::before {
+            width: 20px;
+            height: 20px;
+        }
+
     }
 
     @include media(small) {
         font-size: $font-size-small;
         text-align: center;
+
         &::after {
             width: 20px;
             height: 20px
         }
+
+        &::before {
+            width: 20px;
+            height: 20px;
+        }
     }
 
 }
-
-
-
-// test 3D
-// @keyframes rotateAroud {
-//     from {
-//         transform: perspective(500px) rotateY(0deg);
-//     }
-
-//     to {
-//         transform: perspective(500px) rotateY(360deg);
-//     }
-
-// }
 
 .navigation {
     @include flex(column);
     justify-content: center;
     gap: 10px;
     background-color: $primary;
-    align-items: flex-end;
     padding: $standart;
     font-size: $font-size-medium;
     font-weight: 900;
@@ -111,13 +138,14 @@
 
     @include media(medium) {
         font-size: $font-size-small-s;
+        justify-self: end;
     }
 
     @include media(small) {
         font-size: 1em;
         flex-direction: column;
         align-items: center;
-        justify-content: flex-end;
+        justify-self: center;
     }
 }
 
@@ -134,4 +162,30 @@
     &:hover {
         color: $accent;
     }
+}
+
+.title_letter {
+    transform: rotateX(20deg);
+    transform: translateX('10px', '70px');
+    transition: all 0.9s;
+    animation: vibing 2s ease-in alternate infinite forwards;
+    // transform: scale(0.6);
+    transform-style: preserve-3d;
+
+    &:nth-child(even) {
+        animation: vibing 2s ease-in alternate-reverse infinite backwards;
+    }
+}
+
+
+
+@keyframes vibing {
+    from {
+        transform: rotateX(-20deg) scale(0.9);
+    }
+
+    to {
+        transform: rotateX(20deg) scale(1);
+    }
+
 }

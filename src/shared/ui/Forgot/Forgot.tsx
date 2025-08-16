@@ -1,8 +1,12 @@
 import type { FC } from "react";
 import style from "./Forgot.module.scss";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export const Forgot: FC = () => {
+  const navigate = useNavigate();
+  const handleLogin = (): void => {
+    navigate("/login", { state: { background: "/" } });
+  };
   return (
     <>
       <form className={style.forgot}>
@@ -24,9 +28,9 @@ export const Forgot: FC = () => {
         </button>
         <span className={style.tip}>
           Вспомнили пароль?{" "}
-          <Link to={"/login"} className={style.link}>
+          <button onClick={handleLogin} className={style.link}>
             Войти
-          </Link>
+          </button>
         </span>
       </form>
     </>
