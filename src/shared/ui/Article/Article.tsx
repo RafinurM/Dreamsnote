@@ -6,5 +6,13 @@ import type { IArticle } from "../../../types/article";
 export const Article = () => {
   const { id } = useParams();
   const item = articles.find((item: IArticle) => item.id === id);
-  return <span className={style.content}>{item?.content}</span>;
+  return (
+    <section
+      role="article"
+      aria-label={item?.title ?? "статья"}
+      className={style.content}
+    >
+      {item ? item.content : 'Статья не найдена'}
+    </section>
+  );
 };

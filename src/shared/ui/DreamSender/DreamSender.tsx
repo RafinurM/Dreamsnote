@@ -1,8 +1,9 @@
-import { useState, type FC } from "react";
+import { useEffect, useState, type FC } from "react";
 import style from "./DreamSender.module.scss";
 import clsx from "clsx";
 import { Dreamline } from "../Dreamline";
 import { Cover } from "../Cover/Cover";
+import { getDreamsApi } from "../../../utils/dreamers-api";
 
 export const DreamSender: FC = () => {
   const [show, setShow] = useState(true);
@@ -11,6 +12,10 @@ export const DreamSender: FC = () => {
     setShow((prev) => !prev);
     setIsVisible((prev) => !prev);
   };
+
+  useEffect(() => {
+    getDreamsApi();
+  }, []);
 
   return (
     <>
@@ -62,13 +67,22 @@ export const DreamSender: FC = () => {
               show && style.textarea_closed
             )}
           >
+            <input
+              id="dreamStoryTitle"
+              maxLength={12}
+              minLength={3}
+              name="dreamTitle"
+              required
+              placeholder="Назовите Ваш сон"
+              className={clsx(style.dream_title_input, show && style._unactive)}
+            ></input>
             <textarea
               id="dreamStory"
               maxLength={1500}
               minLength={25}
               name="dreamText"
               required
-              placeholder="Поделитесь своим сном со всем миром! Если вы что то конечно видите."
+              placeholder="Опишите Ваш сон подробнее"
               className={clsx(style.dream_input, show && style._unactive)}
               spellCheck
             />
@@ -85,7 +99,7 @@ export const DreamSender: FC = () => {
             отправить
           </button>
         </form>
-        {<Cover />}
+        <Cover />
         <Dreamline isVisible={isVisible} />
       </div>
     </>

@@ -2,8 +2,8 @@ import { type FC } from "react";
 import style from "./Articles.module.scss";
 import clsx from "clsx";
 import { useNavigate } from "react-router-dom";
-import { articles, type IArticle } from "../../api/mock";
-import { v4 as uuidv4 } from "uuid";
+import { articles } from "../../api/mock";
+import type { IArticle } from "../../../types/article";
 
 // interface IArticlesProps {
 //   // onClick: () => void;
@@ -20,11 +20,13 @@ export const Articles: FC = () => {
         {articles.map((article: IArticle) => {
           return (
             <button
-              key={uuidv4()}
+              role="listitem"
+              key={article.id}
               onClick={() => handleClick(article.id)}
               className={clsx(style.acticle_title, style.article)}
+              aria-label={`Открыть статью: ${article.title}`}
             >
-              <h3 className={style.article_name}>{article.name}</h3>
+              <h3 className={style.article_name}>{article.title}</h3>
             </button>
           );
         })}

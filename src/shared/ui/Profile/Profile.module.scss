@@ -1,5 +1,6 @@
 @use '@styles/_variables.scss' as *;
 @use '@styles/mixins/_container.scss' as *;
+@use '@styles/mixins/_buttons.scss' as *;
 @use '@styles/_media.scss' as *;
 
 
@@ -13,6 +14,14 @@
     @include media(medium) {
         font-size: 0.7em;
     }
+}
+
+.profile_name {
+    align-self: flex-start;
+}
+
+.logout {
+    @include button($mainFont, $primary, $secondary, $warning)
 }
 
 .dreams_list {

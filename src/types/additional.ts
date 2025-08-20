@@ -3,3 +3,5 @@ export interface IBackgroundArticle {
     content: string;
     author?: string;
 }
+
+export type TAppTheme = 'dark' | 'light';

@@ -10,8 +10,16 @@ export const Cover: FC = () => {
   useEffect(() => {}, []);
 
   return (
-    <div className={clsx(style.cover, !coverIsActive && style.cover_unactive)}>
-      <div className={style.open_book} onClick={handleToggle}>
+    <div
+      className={clsx(style.cover, !coverIsActive && style.cover_unactive)}
+      aria-label="Обложка"
+      role="region"
+    >
+      <button
+        className={style.open_book}
+        onClick={handleToggle}
+        aria-label={coverIsActive ? "закрыть обложку" : "открыть обложку"}
+      >
         <div
           className={clsx(
             style.border_element,
@@ -67,7 +75,7 @@ export const Cover: FC = () => {
             coverIsActive && style.border_element_active
           )}
         ></div>
-      </div>
+      </button>
     </div>
   );
 };

@@ -1,5 +1,5 @@
 export interface IArticle {
-    name: string;
+    title: string;
     content: string;
     imageUrl?: string;
     id: string;

@@ -44,13 +44,13 @@ export const Login: FC = () => {
       </button>
       <span className={style.tip}>
         Нет аккаунта?{" "}
-        <button className={style.link} onClick={handleRegister}>
+        <button className={style.link_button} onClick={handleRegister}>
           Зарегистрироватся
         </button>
       </span>
       <span className={style.tip}>
         Забыли пароль?{" "}
-        <button className={style.link} onClick={handleForgot}>
+        <button className={style.link_button} onClick={handleForgot}>
           Восстановить пароль
         </button>
       </span>

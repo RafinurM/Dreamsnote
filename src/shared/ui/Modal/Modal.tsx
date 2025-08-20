@@ -1,20 +1,22 @@
-import { useEffect, type FC, type ReactNode } from "react";
+import { useCallback, useEffect, type FC, type ReactNode } from "react";
 import style from "./Modal.module.scss";
 import { OverlayUI } from "../Overlay";
 import { useNavigate } from "react-router-dom";
+import { useModalStatus } from "../../../store/use-app-store";
+import clsx from "clsx";
 
 interface IModalProps {
-  // isOpen: boolean;
   children: ReactNode;
-  // onClose: () => void;
 }
 
 export const Modal: FC<IModalProps> = ({ children }) => {
   const navigate = useNavigate();
-  // };
-  const onClose = (): void => {
+  const modalStatus = useModalStatus();
+
+  const onClose = useCallback((): void => {
     navigate("/");
-  };
+  }, [navigate]);
+
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -29,11 +31,10 @@ export const Modal: FC<IModalProps> = ({ children }) => {
     };
   }, [onClose]);
 
-  // TODO: make function onClose
   return (
     <>
       <OverlayUI onClick={onClose} />
-      <div className={style.modal}>
+      <div className={clsx(style.modal, !modalStatus && style.modal_open)}>
         <button className={style.close_button} onClick={onClose}>
           X
         </button>

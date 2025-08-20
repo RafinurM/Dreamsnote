@@ -1,5 +1,6 @@
 @use '@styles/_variables.scss' as *;
 @use '@styles/mixins/_container.scss' as *;
+@use '@styles/mixins/_buttons.scss' as *;
 @use '@styles/_media.scss' as *;
 
 
@@ -31,17 +32,7 @@
 }
 
 .login_button {
-    text-transform: uppercase;
-    font-weight: 900;
-    font-family: $mainFont;
-    letter-spacing: 5px;
-    border: 3px solid transparent;
-    background-color: $secondary;
-    color: $primary;
-
-    &:hover {
-        color: $warning;
-    }
+   @include button($mainFont, $primary, $secondary, $warning)
 }
 
 .tip {
@@ -50,12 +41,6 @@
 
 }
 
-.link {
-    text-decoration: none;
-    color: $accent;
-    letter-spacing: 2px;
-
-    &:hover {
-        color: $warning
-    }
+.link_button {
+    @include linkButton($accent, $warning)
 }

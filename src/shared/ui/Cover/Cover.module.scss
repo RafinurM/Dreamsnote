@@ -110,7 +110,8 @@ $size: 80px;
     transform-origin: calc($size / 2);
     perspective: 600px;
     animation: rotate 3s linear infinite;
-
+    border: none;
+    background-color: transparent
 }
 
 .border_element {

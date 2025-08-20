@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import { user } from "../../api/mock";
 import { useEffect } from "react";
+import { useUser } from "../../../store/use-user-store";
 // import { Preloader } from '@ui';
 
 type ProtectedRouteProps = {
@@ -10,7 +10,7 @@ type ProtectedRouteProps = {
 
 export const ProtectedRoute = ({ children, isPublic }: ProtectedRouteProps) => {
   // const isAuthCheck = useSelector(userAuthCheck);
-
+  const user = useUser();
   const navigate = useNavigate();
   // const location = useLocation();
   // if (!isAuthCheck) {

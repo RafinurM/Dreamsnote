@@ -22,6 +22,17 @@ export const Register = () => {
           maxLength={16}
           placeholder="Введите имя"
         />
+        <label htmlFor="registerEmail" className={style.register_label}>
+          Ваш адрес электронной почты
+        </label>
+        <input
+          type="email"
+          id="registerEmail"
+          name="registerEmail"
+          className={style.register_input}
+          required
+          placeholder="Введите электронную почту"
+        />
 
         <label htmlFor="registerPassword" className={style.register_label}>
           Придумайте пароль

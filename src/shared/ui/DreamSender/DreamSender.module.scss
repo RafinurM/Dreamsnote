@@ -44,23 +44,23 @@
 
 }
 
-.banner {
-    position: absolute;
-    top: 100px;
-    background-image: url('@assets/images/sky.jpg');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    box-sizing: content-box;
-    opacity: 1;
-    transition: all 0.8s;
+// .banner {
+//     position: absolute;
+//     top: 100px;
+//     background-image: url('@assets/images/sky.jpg');
+//     background-position: center;
+//     background-repeat: no-repeat;
+//     background-size: cover;
+//     box-sizing: content-box;
+//     opacity: 1;
+//     transition: all 0.8s;
 
-    @include media(medium) {}
-}
+//     @include media(medium) {}
+// }
 
-.banner_active {
-    opacity: 0;
-}
+// .banner_active {
+//     opacity: 0;
+// }
 
 .logo {
     width: 40px;
@@ -137,7 +137,7 @@
 }
 
 .dream_input {
-    @include flex(column);
+    // @include flex(column);
     width: 100%;
     // min-height: 60vh;
     padding: $standart;
@@ -146,6 +146,7 @@
     transition: all 0.7s;
     text-overflow: hidden;
     // resize: vertical;
+    margin-top: 5px;
 
     &:focus {
         outline: none;
@@ -154,7 +155,7 @@
     &:focus-visible {
         // outline: none; TODO: make designer
         outline-width: 2px;
-        outline-color: green;
+        outline-color: $accent;
         outline-offset: -3px;
         outline-style: solid;
     }
@@ -204,6 +205,26 @@
 
 }
 
+.dream_title_input {
+    width: 100%;
+    padding: $standart;
+    color: $primary;
+    border: none;
+    transition: all 0.7s;
+
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible {
+        // outline: none; TODO: make designer
+        outline-width: 2px;
+        outline-color: $accent;
+        outline-offset: -3px;
+        outline-style: solid;
+    }
+}
+
 .textarea_wrapper {
     overflow: hidden;
 }
@@ -246,7 +267,7 @@
 }
 
 ._unactive {
-    transform: translateY(-100%);
+    transform: translateY(-120%);
     // display: none;
 }
 

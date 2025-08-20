@@ -1,18 +1,24 @@
-import { create } from "zustand";
+import { create, type StateCreator } from "zustand";
 import type { IUser } from "../types/user";
 import { user } from "../shared/api/mock";
 
-
-interface IUserStore {
-    user: IUser;
-    isAuth: boolean;
+interface IInitialState {
+  user: IUser | null;
+  isAuth: boolean;
 }
 
-export const useUserStore = create<IUserStore>()(() => ({
-    user: user,
-    isAuth: true,
-}));
+type IUserStore = IInitialState
 
-export const useUser = () => useUserStore(state => state.user);
-export const useIsAuth = () => useUserStore(state => state.isAuth);
+const initialState: IInitialState = {
+  user: user,
+  isAuth: false,
+};
 
+const userStore: StateCreator<IUserStore> = () => ({
+  ...initialState,
+});
+
+export const useUserStore = create<IUserStore>()(userStore);
+
+export const useUser = () => useUserStore((state) => state.user);
+export const useIsAuth = () => useUserStore((state) => state.isAuth);

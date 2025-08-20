@@ -1,15 +1,12 @@
 import type { FC } from "react";
 import style from "./Dream.module.scss";
-import { useNavigate, useParams } from "react-router-dom";
-import { dreams } from "../../api/mock";
+import { useParams } from "react-router-dom";
+import { useDreams } from "../../../store/use-dreams-store";
 
 export const Dream: FC = () => {
-  const { id } = useParams(); 
-  const navigate = useNavigate();
-  const toProfie = () => {
-    navigate('/profile', {state: {background: '/'}});
-  }
-  const item = dreams.find(item => id === item.id);
+  const { id } = useParams();
+  const dreams = useDreams(); 
+  const item = dreams.find(dream => id === dream.id);
   return (
     <div className={style.dreamstory}>
       <h3 className={style.dreamstory_title}>{item?.name}</h3>
@@ -26,9 +23,6 @@ export const Dream: FC = () => {
       <div className={style.dreamstory_actions}>
         <button type="button" className={style.share_button}>
           Поделитесь
-        </button>
-        <button type="button" className={style.back_button} onClick={toProfie}>
-          Назад в профиль
         </button>
       </div>
     </div>

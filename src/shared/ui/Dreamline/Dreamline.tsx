@@ -21,7 +21,7 @@ export const Dreamline: FC<IDreamlineProps> = ({ isVisible }) => {
     e.stopPropagation();
   };
   const handleGoFull = (id: string): void => {
-    navigate(`/profile/dreams/${id}`, { state: { background: "/" } });
+    navigate(`/dreams/${id}`, { state: { background: "/" } });
   };
   if (!isVisible || !currentDream) return null;
   return (
@@ -42,7 +42,8 @@ export const Dreamline: FC<IDreamlineProps> = ({ isVisible }) => {
           </span>
           <div className={style.dreamline_footer}>
             <div className={style.dreamline_actions}>
-              <button
+              {
+                user ? <button
                 // like f
                 onClick={() => likeDream(user.id, currentDream.id)}
                 className={clsx(
@@ -51,7 +52,10 @@ export const Dreamline: FC<IDreamlineProps> = ({ isVisible }) => {
                 )}
               >
                 Нравится
-              </button>
+              </button> : null
+
+              }
+              
               <button
                 onClick={() => handleGoFull(currentDream.id)}
                 className={clsx(
@@ -62,7 +66,7 @@ export const Dreamline: FC<IDreamlineProps> = ({ isVisible }) => {
                 Читать полностью
               </button>
               <button
-                onClick={() => changeCover()}
+                onClick={changeCover()}
                 className={clsx(
                   style.dreamline_action,
                   style.dreamline_action_back
