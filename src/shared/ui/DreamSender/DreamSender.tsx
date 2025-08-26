@@ -3,18 +3,58 @@ import style from "./DreamSender.module.scss";
 import clsx from "clsx";
 import { Dreamline } from "../Dreamline";
 import { Cover } from "../Cover/Cover";
-import { getDreamsApi } from "../../../utils/dreamers-api";
+import { createDreamApi, getDreamsApi } from "../../../utils/dreamers-api";
+import {
+  dreamCreateSchema,
+  type DreamCreateSchema,
+} from "../../../utils/zod-schema";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { IDream } from "../../../types/dreams";
+import { useUser } from "../../../store/use-user-store";
+import { useSetupDreams } from "../../../store/use-dreams-store";
 
 export const DreamSender: FC = () => {
   const [show, setShow] = useState(true);
   const [isVisible, setIsVisible] = useState(true);
+  const user = useUser();
+  const setupDreams = useSetupDreams();
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { isValid, isSubmitting, errors },
+  } = useForm<DreamCreateSchema>({
+    resolver: zodResolver(dreamCreateSchema),
+    mode: "onChange",
+  });
+
   const handleToggle = (): void => {
     setShow((prev) => !prev);
     setIsVisible((prev) => !prev);
   };
 
+  const onSubmit: SubmitHandler<DreamCreateSchema> = async (
+    data: Partial<IDream>
+  ) => {
+    try {
+      const userId = user ? user.id : 1;
+      const res = await createDreamApi({ ...data, userId });
+      console.log(res);
+      reset();
+    } catch (e) {
+      console.log("Error", e);
+    } finally {
+      getDreamsApi();
+    }
+  };
+
   useEffect(() => {
-    getDreamsApi();
+    async function getDreams() {
+      const dreams = await getDreamsApi();
+      setupDreams(dreams);
+    }
+    getDreams();
   }, []);
 
   return (
@@ -59,8 +99,11 @@ export const DreamSender: FC = () => {
             </svg>
           </div>
         </h3>
-        <form className={clsx(style.form, show && style.form_closed)}>
-          {/* <label htmlFor="dreamStory">Ваш сон</label> */}
+        <form
+          className={clsx(style.form, show && style.form_closed)}
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+        >
           <div
             className={clsx(
               style.textarea_wrapper,
@@ -68,23 +111,26 @@ export const DreamSender: FC = () => {
             )}
           >
             <input
-              id="dreamStoryTitle"
+              {...register("title")}
+              id="title"
               maxLength={12}
               minLength={3}
-              name="dreamTitle"
+              name="title"
               required
               placeholder="Назовите Ваш сон"
               className={clsx(style.dream_title_input, show && style._unactive)}
+              aria-invalid={errors.title ? true : false}
             ></input>
             <textarea
-              id="dreamStory"
-              maxLength={1500}
+              {...register("content")}
+              id="content"
               minLength={25}
-              name="dreamText"
+              name="content"
               required
               placeholder="Опишите Ваш сон подробнее"
               className={clsx(style.dream_input, show && style._unactive)}
               spellCheck
+              aria-invalid={errors.content ? true : false}
             />
           </div>
 
@@ -94,7 +140,7 @@ export const DreamSender: FC = () => {
               style.dream_submit,
               show && style.dream_submit_closed
             )}
-            disabled={show}
+            disabled={isValid && isSubmitting}
           >
             отправить
           </button>

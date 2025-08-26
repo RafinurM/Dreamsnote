@@ -1,5 +1,5 @@
 const siteConfig = {
-    title: 'DREAMERS',
+    title: 'DREAMMERS',
     adv: 'dream',
     buttons: {
         login: 'Войти',

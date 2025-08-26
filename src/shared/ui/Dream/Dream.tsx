@@ -6,17 +6,17 @@ import { useDreams } from "../../../store/use-dreams-store";
 export const Dream: FC = () => {
   const { id } = useParams();
   const dreams = useDreams(); 
-  const item = dreams.find(dream => id === dream.id);
+  const dream = dreams.find(dream => id === (dream.id).toString());
   return (
     <div className={style.dreamstory}>
-      <h3 className={style.dreamstory_title}>{item?.name}</h3>
-      <span className={style.dreamstory_text}>{item?.text}</span>
+      <h3 className={style.dreamstory_title}>{dream?.title}</h3>
+      <span className={style.dreamstory_text}>{dream?.content}</span>
       <div className={style.dreamstory_footer}>
         <span className={style.dreamstory_footer_author}>
-          {item?.author ? item.author : "Неизвестный автор"}
+          {dream?.userId ? dream.userId : "Неизвестный автор"}
         </span>
         <span className={style.dreamstory_footer_date}>
-          {item?.created_at.getFullYear()}/{item?.created_at.getDate()}/{item?.created_at.getMonth()} 
+          {/* {dream?.createdAt.getFullYear()}/{dream?.createdAt.getDate()}/{dream?.createdAt.getMonth()}  */}
           {/* TODO: FIX THIS */}
         </span>
       </div>

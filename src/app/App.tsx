@@ -14,16 +14,10 @@ import { Forgot } from "../shared/ui/Forgot";
 import { Dream } from "../shared/ui/Dream";
 import { ProtectedRoute } from "../shared/ui/protected-route";
 import { Success } from "../shared/ui/Success/Success";
-import { URL } from "../utils/dreamers-api";
-import { useEffect } from "react";
 
 function App() {
   const location = useLocation();
   const backgroundLocation = location.state && location.state.background;
-  console.log(URL)
-  useEffect(() => {
-    fetch(URL).then(responce =>  responce.json).then(data => console.log(data))
-  },[])
   return (
     <div className={style.app}>
       <Routes location={backgroundLocation || location}>
@@ -39,13 +33,13 @@ function App() {
           }
         ></Route>
         <Route
-            path="*"
-            element={
-                <Modal>
-                  <NotFound404 />
-                </Modal>
-            }
-          ></Route>
+          path="*"
+          element={
+            <Modal>
+              <NotFound404 />
+            </Modal>
+          }
+        ></Route>
       </Routes>
       {backgroundLocation && (
         <Routes>

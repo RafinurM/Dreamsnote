@@ -29,6 +29,10 @@
     background: radial-gradient(circle, $secondary 10%, $accent 100%);
 }
 
+.register_error {
+    color: red;
+}
+
 .register_button {
     text-transform: uppercase;
     font-weight: 900;
@@ -37,9 +41,14 @@
     border: 3px solid transparent;
     background-color: $secondary;
     color: $primary;
-
+    cursor: pointer;
     &:hover {
         color: $warning;
+    }
+
+    &:disabled {
+        color: gray;
+        cursor: default;
     }
 }
 

@@ -5,6 +5,7 @@ import { v4 as uuidv4 } from "uuid";
 import siteConfig from "../../../config/site.config";
 import { useUser } from "../../../store/use-user-store";
 
+
 export const HeaderUI = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -13,7 +14,6 @@ export const HeaderUI = () => {
     navigate("/login", { state: { background: location } });
   };
   const changeTheme = () => {
-
   }
   return (
     <header className={style.header}>

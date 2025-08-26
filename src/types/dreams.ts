@@ -1,8 +1,10 @@
 export interface IDream {
-    author?: string;
-    name: string;
-    text: string;
-    created_at: Date;
-    id: string;
-    likes: string[];
+    id: number;
+    title: string;
+    content: string;
+    published: boolean;
+    userId: number;
+    createdAt: Date;
+    updatedAt: Date;
+    likes: number[];
 }

@@ -1,37 +1,35 @@
 import type { FC } from "react";
 import style from "./Profile.module.scss";
-import { dreams, user } from "../../api/mock";
-import { v4 as uuidv4 } from "uuid";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import { useDreams } from "../../../store/use-dreams-store";
+import { useUser } from "../../../store/use-user-store";
 
 export const Profile: FC = () => {
   const navigate = useNavigate();
-  const handleClick = (id: string): void => {
+  const dreams = useDreams();
+  const user = useUser();
+  const { id } = useParams();
+  const handleClick = (id: string | undefined): void => {
     navigate(`/dreams/${id}`, { state: { background: "/" } });
   };
   return (
-    <>
-      <div className={style.profile}>
-        <span className={style.profile_name}>Имя: {user.name}</span>
-
-        <span className={style.dreams}>Мои записи</span>
-        <ul className={style.dreams_list}>
-          {user.myDreams.map((id) => {
-            const dream = dreams.find((item) => item.id === id);
-            return (
-              <li className={style.dreams_item} key={uuidv4()}>
-                <button
-                  className={style.dreams_item_link}
-                  onClick={() => handleClick(id)}
-                >
-                  {dream ? dream?.name : ""}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-        <button className={style.logout}>выйти из профиля</button>
-      </div>
-    </>
+    <div className={style.profile}>
+      <span>Имя: {user ? user.name : "аноним"}</span>
+      <span>Email: {user ? user.email : "неизвестный email"}</span>
+      <span className={style.dreams}>Мои записи</span>
+      <ul className={style.dreams_list}>
+        {dreams.map((dream) => {
+          return (
+            <li className={style.dreams_item} key={dream.id}>
+              <button
+                className={style.dreams_item_link}
+                onClick={() => handleClick(id)}
+              ></button>
+            </li>
+          );
+        })}
+      </ul>
+      <button className={style.logout}>выйти из профиля</button>
+    </div>
   );
 };
