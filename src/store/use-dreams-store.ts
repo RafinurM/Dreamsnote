@@ -1,10 +1,10 @@
 import { create, type StateCreator } from "zustand";
 import type { IDream } from "../types/dreams";
-import { likeDreamApi } from "../utils/dreamers-api";
+import { getDreamsApi, likeDreamApi } from "../utils/dreamers-api";
 import { devtools } from "zustand/middleware";
 
 interface IActions {
-  setupDreams: (dreams: IDream[]) => Promise<void>;
+  setupDreams: () => Promise<void>;
   addDream: (dream: IDream) => void;
   removeDream: (dream: IDream) => void;
   likeDream: (userId: number, dreamId: number) => Promise<void>;
@@ -25,10 +25,10 @@ const dreamsStore: StateCreator<IDreamsStore, [["zustand/devtools", never]]> = (
   set
 ) => ({
   ...initialState,
-  setupDreams: async (date: IDream[]) => {
+  setupDreams: async () => {
     try {
-      // const dreams = await getDreamsApi();
-      set({ dreams: date });
+      const dreams = await getDreamsApi();
+      set({ dreams });
     } catch (e) {
       console.error("Failed to load dreams", e);
     }

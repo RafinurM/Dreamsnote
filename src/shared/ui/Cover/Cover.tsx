@@ -1,4 +1,4 @@
-import { useEffect, type FC } from "react";
+import { type FC } from "react";
 import style from "./Cover.module.scss";
 import clsx from "clsx";
 import { useAppStore, useCoverIsActive } from "../../../store/use-app-store";
@@ -7,8 +7,6 @@ import siteConfig from "../../../config/site.config";
 export const Cover: FC = () => {
   const coverIsActive = useCoverIsActive();
   const handleToggle = useAppStore((state) => state.changeCover);
-  useEffect(() => {}, []);
-
   return (
     <div
       className={clsx(style.cover, !coverIsActive && style.cover_unactive)}

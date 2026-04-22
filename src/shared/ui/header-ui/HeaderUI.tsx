@@ -13,8 +13,6 @@ export const HeaderUI = () => {
   const handleClick = (): void => {
     navigate("/login", { state: { background: location } });
   };
-  const changeTheme = () => {
-  }
   return (
     <header className={style.header}>
       <h1 className={clsx(style.title, style.title_animated)}>
@@ -31,7 +29,6 @@ export const HeaderUI = () => {
           {user ? user.name : "Login"}
         </button>
       </nav>
-      <button className={style.change_theme} onClick={changeTheme}>changeTheme</button>
     </header>
   );
 };

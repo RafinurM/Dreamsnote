@@ -38,7 +38,7 @@ export const Dreamline: FC<IDreamlineProps> = ({ isVisible }) => {
           <div className={style.dreamline_header}>
             <h4 className={style.dreamline_story_name}>{currentDream.title}</h4>
             <span className={style.dreamline_story_author}>
-              {currentDream.userId ?? ""}
+              {currentDream.id ?? ""}
             </span>
             <span className={style.dreamline_story_date}>
               {typeof createdYear === "number" ? createdYear : ""}
